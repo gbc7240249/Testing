@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鐵路題庫測驗</title>
+<meta name="claude:search" content="鐵路甄試題庫的選擇題測驗網頁。可勾選題庫、隨機抽題、作答後立即顯示正解並計算分數，也能重做錯題。支援上傳文字型 PDF 試題，自動辨識題目與選項後加入題庫。類似線上刷題或模擬考工具。">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f9;--cd:#fff;--tx:#1b2330;--mu:#6b7585;--bd:#d9dee6;--pri:#1f5fae;--ok:#17724a;--okb:#e1f4e9;--no:#b93a2e;--nob:#fcebe9;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13171d;--cd:#1c222b;--tx:#e8ecf2;--mu:#98a2b3;--bd:#323b48;--pri:#6aa6f0;--ok:#5fd397;--okb:#16352a;--no:#f08a80;--nob:#3b1f1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13171d;--cd:#1c222b;--tx:#e8ecf2;--mu:#98a2b3;--bd:#323b48;--pri:#6aa6f0;--ok:#5fd397;--okb:#16352a;--no:#f08a80;--nob:#3b1f1c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.w{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:20px;margin:6px 0 10px}h2{font-size:16px;margin:14px 0 6px}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button{flex:1;padding:9px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:10px;font:inherit;font-size:14px}
+nav button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0}
+.mu{color:var(--mu);font-size:14px}
+button.p{width:100%;padding:12px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:inherit;font-weight:600;margin-top:8px}
+button.s{padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit;font-size:14px}
+input[type=number],input[type=text],select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--pri)}
+.q{font-size:17px;margin:4px 0 12px}
+.o{display:block;width:100%;text-align:left;padding:11px 12px;margin-bottom:8px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit}
+.o.ok{background:var(--okb);border-color:var(--ok)}.o.no{background:var(--nob);border-color:var(--no)}
+.sc{font-size:44px;font-weight:700;text-align:center;color:var(--pri)}
+.wr{border-top:1px solid var(--bd);padding:10px 0;font-size:15px}
+.g{display:flex;gap:8px}.g>*{flex:1}
+.pv{border-top:1px solid var(--bd);padding:8px 0;font-size:14px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style></head><body><div class="w">
+<h1>🚆 鐵路題庫測驗</h1>
+<nav id="nav"></nav><div id="app"></div></div><canvas id="fx"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+const BUILTIN=`#113年第11階 服務員-運務 鐵路運輸學概要
+台灣鐵路第一輛蒸汽機車，稱為甚麼號？|騰雲號|駕霧號|鳴日號|藍皮解憂號|A
+列車在一定地段行駛，經過閉塞區間或交會車站等行動完全受號誌指示，路線上所有進出口號誌機及重要轉轍器均由一固定地點統一操縱，稱之為？|中央控制行車制度|自動閉塞行車制度|連鎖閉塞制|無證閉塞行車制度|A
+相對於其他運具，下列何者不是鐵路主要的優點？|行駛具自動控制性|有效使用土地|污染性較低|不受地形限制|D
+下列何者非道碴的主要功能？|固定鋼軌|固定軌枕|將軌枕壓力平均分配至路基|減震|A
+下列何者不屬於一個完善的鐵路車站應具有的設施之一？|控制中心|月台|鐵路診所|服務台|C
+一般而言，下列何者不是鐵路選線時若僅就地形與工程方面考量必須注意的原則之一？|路程最近|路線平直|工程最易|徵收成本最低|D
+用以鋪設鐵軌設備的路面，稱為？|路基|道碴|道岔|軌枕|A
+台灣使用窄軌系統，其軌距為？|762公厘|1,067公厘|1,435公厘|1,576公厘|AB
+利用機車上的集電架，將高壓電流自軌道上空之電線輸至機車內電動機，此為何種機車？|蒸汽機車|柴電機車|電力機車|機動車|C
+下列何者不屬於鐵路車輛(vehicles)？|客車|貨車|工程車|醫療車|D
+下列何者不是運輸事業的特性？|公共服務性|資本密集性|沉沒成本性|完全競爭性|D
+下列何者不是列車自動控制(ATC)發展成功後，鐵路行車制度所具有的功能之一？|自動監督|自動減碳|自動防護|自動運轉|B
+路線容量其大小不受下列哪一項因素影響？|路線縱度|路線坡度|路線曲度|站間距離|A
+相對於貨運業務，鐵路客運業務在性質上不具有下列哪一個特性？|旅客可自由選擇車種、車次，並自行乘車|旅客運輸多為往返運送，故上下行列車常設定相同班次數|客運較重視價格、準時，對班次之迅速性則要求較少|客運常依不同車種而收不同之運費|C
+客車依行駛速度分級，「莒光號」列車一般屬於？|特別快車|普通快車|普通客車|混合列車|B
+票價制定方式中，鐵路業者為與其他運輸工具競爭客源，最常使用的方式為？|區域制|均一制|里程比例制|遞遠遞減制|D
+鐵路列車駕駛人員須經哪一個單位檢定合格並發給證照後，始得駕駛列車？|監理站|高工局|捷運局|鐵道局|D
+下列何者不屬於鐵路客運之附屬業務？|醫療服務|餐車服務|行李運送|包裹運送|A
+鐵路貨運之運送契約依民法及鐵路法，運送人不具有下列何項「權利」？|託運單請求權|貨物銷售分潤權|貨物檢驗權|損害賠償請求權|B
+鐵路貨運之運送契約依民法及鐵路法，運送人不具有下列何項「義務」？|通路開發之義務|保管貨物之義務|交付貨物之義務|填發證明之義務|A
+鐵路之貨物運送就運送作業順序可分為三個階段，下列何者不屬於？|起運階段|理貨階段|在途階段|到達階段|B
+運送人允許託運人在契約中註明貨物發生損害時自行負責，與運送人無關，稱之為？|無償特約|任意條款|合意條款|免責特約|D
+鐵路的通訊系統係屬於鐵路安全要素中的哪一個？|硬體|軟體|人員|維修與監督|A
+下列何者不是鐵路調車場之主要功能與任務之一？|調節路線之列車容量|乘客接駁與運送|分解與編組列車|整備與維修列車|B
+下列哪一種貨物列車之編組方式，所運載之貨物多屬大宗雜貨，且多利用深夜行駛？|區間列車|直達列車|通勤列車|集掛列車|D
+下列何者不是鐵路運輸系統的特色？|高營運可及性|高沉沒成本|大量運輸|低能源密集度|A
+下列何種路線不屬於鐵路的正線？|通過線|機迴線|到達線|出發線|B
+下列何者屬於列車行駛的附加阻力？|空氣阻力|輪軌滾動阻力|坡度阻力|軸承摩擦阻力|C
+依鐵路運送規則第10條，兒童免費乘車之規定，下列敘述何者錯誤？|兒童身高未滿115公分者，免費|兒童滿115公分而未滿6歲者，經出示身分證件者，免費|每一位已購買全票或成年之旅客以攜帶一位免費兒童為限|免費之兒童，鐵路機構得不提供座位|C
+政府對運輸業之補貼，下列何者屬於「金錢補貼」？|績效補貼|交叉補貼|經營協助|稅費減免|A
+應用風險矩陣探討鐵路危害之風險，分析與評估危害的兩項因素是？|可靠性與準點性|可能性與嚴重性|運量與票價|成本與效益|B
+下列何者並非是鐵路調車場的主要功能？|調節路線之容量|列車編組|裝卸貨物|清潔列車|C
+國營鐵路運價率之計算公式，其訂定程序為何？|由交通部擬訂，報請行政院核定之|由行政院擬訂，送請立法院審定之|由國營鐵路機構擬訂，報請交通部送行政院核定之|由交通部擬訂，報請行政院送請立法院審定之|D
+相較於公路運輸，鐵路運輸系統有較高的固定成本比例，其原因在於？|鐵路技術所致|鐵路電氣化|鐵路機車頭成本較高|鐵路運輸系統屬車路合一|D
+軌道設施中，使兩股平行軌道互相連接之裝置稱之為？|側線|橫渡線|相交道岔|轉轍器|B
+大眾捷運系統之車站設計旅客流量，係以下列何者為基礎？|目標年車站尖峰小時流量|目標年日平均每小時車站旅客流|每年平均日車站總旅客流量|平均日車站總旅客流量|A
+監督軌道狀況及列車行駛速度，係下列那一種鐵路自動控制系統之功能？|中央號誌自動控制系統（CTC）|列車自動防護系統（ATP）|列車自動操作系統（ATO）|列車自動監督系統（ATS）|B
+傾斜列車一般適用在哪種鐵路線形，才能發揮其提升速度的效果？|彎道線形|下坡直線形|上坡直線形|平直線形|A
+為提高軌道列車過彎速度及乘車舒適性，彎道上通常會鋪設超高，下列敘述何者正確？|列車過彎時超過平衡速度會發生超高不足的現象|相同軌距及半徑之下，超高度愈高，平衡過彎速度愈低|相同超高度及半徑之下，軌距愈大列車平衡過彎速度愈高|曲率愈大，平衡過彎速度愈高|A
+依鐵路修建養護規則，有相互制約關係之號誌設備及道岔等，應設置何種裝置以避免列車衝撞及脫軌？|脫軌器|轉轍器|聯鎖裝置|軌道電路|C
+下列那個機關（構）必須有效訓練及管理從業人員，使其具備鐵路專業及作業安全技能？|交通部|交通部鐵道局|鐵路機構|公共工程委員會|C
+在單線的鐵路路線中，何種措施對於提升路線容量的效果最大？|增設待避線|雙軌化|增設號誌機|電氣化|B
+就捷運系統規劃而言，提高捷運站距之影響為？|提高可及性|提高服務範圍|提高營運成本|提高行駛速度|D
+若鐵路營運速度要愈高，則其路線特性何者錯誤？|路線定線愈困難|超高愈大|建造成本愈高|轉彎半徑要愈小|D
+下列何者非屬於軌道不整之狀況？|方向不整|水平不整|超高不整|軌距不整|C
+一般而言，若都市捷運車站採用疊式月台的最主要因素是？|為節省施工經費|為縮短施工時間|路廊深度不足|路廊寬度不足|D
+下列何種措施可以提升列車的載重能力？|提升路線坡度|提升機車的牽引能力|減少路線曲線半徑|縮減車站股道數|B
+有關運輸產業之營運特性，下列敘述何者正確？|公路運輸產業具有規模報酬遞增的特性|公路運輸產業是低變動成本、高固定成本的產業|鐵路運輸產業是高固定成本、低變動成本的產業|鐵路運輸產業具有長期平均成本遞增的特性|C
+依鐵路法第51條，運送物逾交付期間多久仍未交付時，託運人得視同喪失，向鐵路機構請求賠償？|一個月|二個月|三個月|六個月|A
+下列何者是屬於鐵路運輸的固定成本？|站長的薪資|司機員的加班費|水電成本|車輛的折舊費用|D
+#113年第10階 助理站務員/事務員-運務 鐵路運輸學概要
+下列哪一項不是鐵路運輸的特徵？|車路一體|設備可移轉他用|編組列車|外部導向原理|B
+鐵路民營化的主要目的為何？|提高營運效率|減輕政府財政負擔|改善服務品質|以上皆是|D
+下列何者不是鐵路民營化可能遭遇的困難？|法規修訂困難|人才延續困難|技術創新困難|債務處理困難|C
+鐵路運輸的主要優點為何？|運量大且準點|門到門服務|機動性高|建設成本低|A
+臺灣鐵路電氣化完成的時間是？|1969 年|1979 年|1989 年|1999 年|B
+臺灣第一條 BOT 公共運輸建設是什麼？|臺灣高鐵|臺北捷運|高雄捷運|機場捷運|A
+衰退期(1946-1964)的特徵，下列何者錯誤？|小汽車技術快速發展|鐵路服務水準越來越差|鐵路運輸量持續上升|鐵路地位逐漸被取代|C
+下列何者不是鐵路分類中的城際鐵路特點？|班次最少|停靠站最少|路線最長|速度最慢|D
+軌道基礎工程設施中，道碴的主要功能不包括：|分散車輛載重|維持軌道穩定性|增加列車行駛速度|防止泥漿湧出|C
+下列何者不是道岔的主要組成部分？|基本軌及護軌|轉轍器|岔心|道碴|D
+路基的主要功能為何？|增加行車速度|承受列車荷重|提供排水功能|減少噪音|B
+何種軌距最適合山區地形？|標準軌|寬軌|窄軌|複合軌|C
+台灣高鐵採用哪國的系統？|德國 ICE|法國 TGV|日本新幹線|西班牙 AVE|C
+防止軌距擴大或縮小，下列何者為軌距拉桿的主要功能？|維持軌距固定|抵抗軌道彎曲|平衡軌道振動|吸收軌道噪音|A
+關於長焊鋼軌的敘述，下列何者錯誤？|可減少振動|降低養護費用|增加行車噪音|提高行車速度|C
+鋼軌中心部分受下列何種力最大？|彎矩力|剪力|壓力|拉力|A
+下列何者非為防脫器之主要功能？|減少振動|防止脫軌|保護列車安全|維持軌距|A
+螺旋道釘和一般道釘相比，其優點為何？|成本低|施工簡單|固著力大|重量輕|C
+關於道床的敘述，下列何者正確？|僅能使用碎石|不需考慮排水|材料必須堅硬|可任意選用土質|C
+下列何者不是枕木的主要功能？|支撐鋼軌|吸收震動|增加速度|維持軌距|C
+關於轉轍器的敘述，下列何者不正確？|在分岔路段使用|是決定列車運轉的最弱部分|具有最佳穩定性|其功能為將列車導向不同線路|C
+CTC(centralized traffic control)的主要功用為何？|控制列車速度|集中控制行車|監控路線狀況|通訊聯絡|B
+在手作號誌中，「平安」手勢代表什麼意思？|減速前進|立即停車|可以前進|注意警戒|C
+自動列車控制裝置(ATC)的主要功能為何？|自動偵測軌道狀況|自動調整列車速度|自動報警系統|自動停車系統|B
+下列何者不是閉塞裝置的功能？|防止列車衝撞|增加運轉速度|確保列車間隔|維持行車安全|B
+ATS 系統中，地上設備不包括下列何者？|感應線圈|列車感應器|煞車系統|訊號發送器|C
+通過號誌機的功能為何？|指示列車停車|指示列車通過|指示列車減速|指示列車準備|B
+直流供電系統的設置距離通常為多少公里？|5-10 公里|10-20 公里|20-30 公里|30-40 公里|B
+第三軌供電系統的電壓大約為:|500V|750V|1000V|1500V|B
+軌道電路主要功能為：|供應列車動力|檢測軌道是否被列車佔用|監測列車速度|調節供電電壓|B
+下列何者不是變電站斷路器的功能：|保障電路線系統之安全|異常電壓時自動切斷電路|自動調節電壓|異常時使用復閉設備自動再接通|C
+運輸需求預測最常使用的模式為？|總體模式和程序式|個體需求模式|直接需求模式|分區模式|A
+下列何者不是個體需求模式的特點？|以交通分區作為資料基本單位|假設每一旅次產生者為旅運行為之決策者|考慮個別旅次行為|反映個別旅次行為特性|A
+目前台灣西部高鐵通車後，城際運輸的有效競爭區間為：|100-200 公里|160-350 公里|300-400 公里|400-500 公里|B
+供給導向的運輸規劃主要著重於：|運輸需求的滿足|運輸設施的改善|運輸成本的降低|運輸效率的提升|B
+鐵路運輸保險的主要目的為何？|管理純粹風險|提高營運效率|增加營收|降低成本|A
+鐵路運輸機構制定安全績效目標時，主要參考哪個國際組織？|世界銀行|國際鐵道聯盟|聯合國|世界貿易組織|B
+鐵路運輸安全績效目標制定的基準為：|國內其他運輸系統|國際鐵道聯盟標準|政府規定標準|公司內部標準|B
+輕軌系統(LRT)的優點不包括：|噪音較低|投資成本較低|運輸量大|營運成本較低|C
+目前台灣鐵路運輸的重要課題不包括：|各軌道運輸系統間服務整合不足|建設效益難以發揮|軌道系統的多元價值尚待發掘|票價過高|D
+軌道建設評估的重要指標為：|自償性|運量|速度|票價|A
+下列何種系統的平均每英哩造價最高？|公車|輕軌|捷運|通勤鐵路|C
+下列何者不是國營鐵路的主要業務？|鐵路運輸之碼頭及輪渡運輸|鐵路運輸之汽車接轉運輸|培養、緊築鐵路運輸及傳承鐵路文化所必需之其他事業|旅館經營|D
+鐵路機構所屬的車輛檢修週期由誰規定？|鐵路機構自行決定|地方政府規定|交通部規定|立法院規定|C
+當路線因臨時發生障礙須使列車停車時，應採取何種措施？|封閉路線|立即行車防護|通知調度員|更改運行時刻|B
+架空電車線之高度在平交道的規定為何？|四點七五公尺|五公尺|五點四公尺|六公尺|C
+關於鐵路運送規則第 3 條，鐵路機構應在車站明顯處所及網站公告事項，不包括下列何者？|客運營業時間|旅客列車時刻表|員工休假資訊|雜費|C`;
+
+const $=s=>document.querySelector(s),app=$('#app'),L=['A','B','C','D'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ok=(q,l)=>q.a==='*'||(q.a||'').includes(l);
+let banks=[],sel=new Set(),N=20,tab='quiz',quiz=null,pend=null,msg='';
+function init(){let c;BUILTIN.trim().split('\n').forEach(l=>{if(l[0]=='#'){c={id:'b'+banks.length,name:l.slice(1),qs:[],bi:1};banks.push(c)}else{const p=l.split('|');c.qs.push({q:p[0],o:p.slice(1,5),a:p[5]})}});
+ try{JSON.parse(localStorage.getItem('rq')||'[]').forEach(b=>banks.push(b))}catch(e){}
+ banks.forEach(b=>sel.add(b.id));go('quiz')}
+function save(){try{localStorage.setItem('rq',JSON.stringify(banks.filter(b=>!b.bi)))}catch(e){}}
+function go(t){tab=t;quiz=null;$('#nav').innerHTML=[['quiz','測驗'],['imp','匯入 PDF'],['bank','題庫']].map(x=>`<button class="${x[0]==t?'on':''}" data-t="${x[0]}">${x[1]}</button>`).join('');
+ $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.t));({quiz:home,imp:imp,bank:bankV})[t]()}
+function total(){return banks.filter(b=>sel.has(b.id)).reduce((s,b)=>s+b.qs.length,0)}
+function home(){app.innerHTML=`<div class=cd><h2>選擇題庫</h2>${banks.map(b=>`<label class=row><input type=checkbox data-id="${b.id}" ${sel.has(b.id)?'checked':''}><span>${esc(b.name)} <span class=mu>(${b.qs.length}題)</span></span></label>`).join('')}
+<h2>抽題數量</h2><div class=row><input type=number id=n min=1 value=${N} style="width:90px"> <span class=mu id=tt>題（共 ${total()} 題可抽）</span></div>
+<button class=p id=go>開始測驗</button></div>`;
+ app.querySelectorAll('[data-id]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);$('#tt').textContent=`題（共 ${total()} 題可抽）`});
+ $('#go').onclick=()=>{N=Math.max(1,+$('#n').value||20);const pool=[];banks.filter(b=>sel.has(b.id)).forEach(b=>pool.push(...b.qs.filter(q=>q.a)));if(!pool.length)return alert('請至少選一個有題目的題庫');begin(shuf(pool).slice(0,N))}}
+function prep(q){if(q.o.some(t=>/以上|皆是|皆非|皆為|皆不|上述|均/.test(t)))return q;const p=shuf([0,1,2,3]);return{q:q.q,o:p.map(i=>q.o[i]),a:q.a==='*'?'*':q.a.split('').map(l=>L[p.indexOf(L.indexOf(l))]).sort().join('')}}
+function begin(qs){quiz={qs:qs.map(prep),i:0,ans:[]};show()}
+function show(){const q=quiz.qs[quiz.i],a=quiz.ans[quiz.i],n=quiz.qs.length,d=a!==undefined;
+ app.innerHTML=`<div class=cd><div class=mu>第 ${quiz.i+1} / ${n} 題　已答對 ${quiz.ans.filter((x,i)=>ok(quiz.qs[i],x)).length}</div><div class=bar><i style="width:${quiz.i/n*100}%"></i></div>
+<div class=q>${esc(q.q)}</div>${q.o.map((t,i)=>{const l=L[i];let c='';if(d){if(ok(q,l))c='ok';else if(a===l)c='no'}return`<button class="o ${c}" data-l="${l}" ${d?'disabled':''}>(${l}) ${esc(t)}</button>`}).join('')}
+${d?`<div class=mu>${ok(q,a)?'✅ 答對了':'❌ 正確答案：'+(q.a==='*'?'一律給分':q.a.split('').join('、'))}</div>`:''}
+<div class=g style="margin-top:10px"><button class=s id=q>結束</button>${d?`<button class=p style="margin:0" id=nx>${quiz.i+1<n?'下一題':'看成績'}</button>`:''}</div></div>`;
+ app.querySelectorAll('.o').forEach(b=>b.onclick=()=>{quiz.ans[quiz.i]=b.dataset.l;show()});
+ $('#q').onclick=()=>{if(confirm('結束並計算目前成績？')){quiz.qs=quiz.qs.slice(0,quiz.i+(d?1:0));quiz.ans.length=quiz.qs.length;if(!quiz.qs.length)return go('quiz');result()}};
+ if(d)$('#nx').onclick=()=>{quiz.i+1<n?(quiz.i++,show()):result()}}
+function result(){const n=quiz.qs.length,r=quiz.qs.filter((q,i)=>ok(q,quiz.ans[i])).length,w=quiz.qs.filter((q,i)=>!ok(q,quiz.ans[i]));
+ app.innerHTML=`<div class=cd><div class=mu style="text-align:center">成績（滿分 100）</div><div class=sc>${Math.round(r/n*100)}</div>${r===n?'<div style="text-align:center;font-size:18px">🎉 滿分！太厲害了 🎉</div>':''}<div class=mu style="text-align:center">答對 ${r} / ${n} 題</div>
+<div class=g style="margin-top:12px"><button class=s id=a>再抽一次</button>${w.length?'<button class=s id=b>重做錯題</button>':''}<button class=s id=c>回首頁</button></div></div>
+${w.length?`<div class=cd><h2>錯題檢討</h2>${w.map(q=>`<div class=wr>${esc(q.q)}<br><span class=mu>你的答案：${(quiz.ans[quiz.qs.indexOf(q)]||'未答')}　正解：${q.a==='*'?'一律給分':q.a.split('').join('、')} ${q.a==='*'?'':esc(q.o[L.indexOf(q.a[0])])}</span></div>`).join('')}</div>`:''}`;
+ $('#a').onclick=home_start;$('#c').onclick=()=>go('quiz');if(w.length)$('#b').onclick=()=>begin(shuf(w));if(r===n&&n>0)celebrate()}
+function home_start(){const pool=[];banks.filter(b=>sel.has(b.id)).forEach(b=>pool.push(...b.qs.filter(q=>q.a)));pool.length?begin(shuf(pool).slice(0,N)):go('quiz')}
+function bankV(){app.innerHTML=`<div class=cd><h2>目前題庫</h2>${banks.map(b=>`<div class=row><span style="flex:1">${esc(b.name)}<br><span class=mu>${b.qs.length} 題${b.bi?'（內建）':'（匯入）'}</span></span>${b.bi?'':`<button class=s data-d="${b.id}">刪除</button>`}</div>`).join('')}</div>`;
+ app.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{if(confirm('刪除此題庫？')){banks=banks.filter(b=>b.id!=x.dataset.d);sel.delete(x.dataset.d);save();bankV()}})}
+function imp(){app.innerHTML=`<div class=cd><h2>上傳 PDF 試題</h2><p class=mu>支援可選取文字的 PDF（試題＋答案在同一檔，或附答案表）。掃描影像檔無法辨識。可一次選多個檔案。</p><input type=file id=f accept="application/pdf" multiple><div id=st class=mu>${msg}</div><div id=pv></div></div>`;msg='';
+ $('#f').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;$('#st').textContent='辨識中…';pend={name:fs[0].name.replace(/\.pdf$/i,''),qs:[]};
+  try{for(const f of fs){const qs=parse(await extract(f));pend.qs.push(...qs)}}catch(x){$('#st').textContent='讀取失敗：'+x.message;return}
+  preview()}}
+function preview(){const have=new Set(banks.flatMap(b=>b.qs.map(q=>q.q)));const seen=new Set();pend.qs=pend.qs.filter(q=>!have.has(q.q)&&!seen.has(q.q)&&seen.add(q.q));
+ if(!pend.qs.length){$('#st').textContent='沒有辨識到新題目（可能是掃描檔、格式不符，或題目已在題庫中）。';$('#pv').innerHTML='';return}
+ const miss=pend.qs.filter(q=>!q.a).length;$('#st').textContent=`辨識到 ${pend.qs.length} 題${miss?`，其中 ${miss} 題沒有答案，請在下方指定（未指定者不會加入）`:''}`;
+ $('#pv').innerHTML=`<div class=row><input type=text id=nm value="${esc(pend.name)}" style="flex:1"></div><div style="max-height:50vh;overflow:auto">${pend.qs.map((q,i)=>{const op=['','A','B','C','D','*'];if(q.a&&!op.includes(q.a))op.push(q.a);return`<div class=pv>${i+1}. ${esc(q.q)}<br><span class=mu>${q.o.map((o,k)=>'('+L[k]+')'+esc(o)).join(' ')}</span><br>答案：<select data-i="${i}">${op.map(v=>`<option value="${v}" ${v==(q.a||'')?'selected':''}>${v===''?'未設定':v==='*'?'一律給分':v}</option>`).join('')}</select></div>`}).join('')}</div><button class=p id=add>加入題庫</button>`;
+ $('#pv').querySelectorAll('select').forEach(s=>s.onchange=()=>pend.qs[+s.dataset.i].a=s.value||null);
+ $('#add').onclick=()=>{const qs=pend.qs.filter(q=>q.a);if(!qs.length)return alert('沒有已設定答案的題目');const b={id:'u'+Date.now(),name:$('#nm').value||'匯入題庫',qs};banks.push(b);sel.add(b.id);save();msg=`✅ 已加入「${esc(b.name)}」${qs.length} 題`;imp()}}
+async function extract(file){const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,lines=[];
+ for(let p=1;p<=pdf.numPages;p++){const c=await(await pdf.getPage(p)).getTextContent(),rows=[];
+  c.items.forEach(it=>{if(!it.str.trim())return;const y=it.transform[5];let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r)rows.push(r={y,it:[]});r.it.push({x:it.transform[4],s:it.str})});
+  rows.sort((a,b)=>b.y-a.y).forEach(r=>lines.push(r.it.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ')))}return lines}
+const cl=s=>s.trim().replace(/(?<=[\u3000-\u9fff，。？！：；、）」])\s+(?=[\u3000-\u9fff（「])/g,'');
+function parse(lines){lines=lines.map(l=>l.replace(/試題公告|僅供參考/g,'').trim()).filter(l=>l&&!/^\d{1,2}$/.test(l));
+ const key={},body=[];
+ for(let i=0;i<lines.length;i++){const l=lines[i],n=lines[i+1]||'';
+  if(/^(\d+\s+){2,}\d+$/.test(l)&&/^([A-D](、[A-D])*\s*)+$/.test(n)){const ns=l.split(/\s+/),ls=n.split(/\s+/);ns.forEach((x,k)=>key[x]=(ls[k]||'').replace(/、/g,''));i++}else body.push(l)}
+ const qs=[];let cur=null,last=0;
+ body.forEach((l,i)=>{const m=l.match(/^(?:([A-D])|一律)?\s*(\d{1,3})[.\s、．]\s*(\S.*)$/);
+  if(m&&+m[2]===last+1){last=+m[2];let a=m[1]||null;if(/一律|給分/.test(body[i-1]||'')||/^一律/.test(l))a='*';cur={n:last,a,t:m[3]};qs.push(cur)}
+  else if(cur&&!/^第\s*\d+\s*頁/.test(l))cur.t+=' '+l});
+ return qs.map(q=>{const t=q.t.split(/標\s*準\s*答|國營臺灣鐵路股份有限公司|應試類科/)[0].replace(/\s+/g,' '),re=/[\(（]\s*([A-D])\s*[\)）]/g,pos={};let m;
+  while((m=re.exec(t))){const k=m[1];if(!pos[k]&&(k=='A'||pos[String.fromCharCode(k.charCodeAt(0)-1)]))pos[k]=[m.index,re.lastIndex]}
+  if(L.some(k=>!pos[k]))return null;
+  return{q:cl(t.slice(0,pos.A[0])),o:L.map((k,i)=>cl(t.slice(pos[k][1],i<3?pos[L[i+1]][0]:undefined))),a:q.a||key[q.n]||null}}).filter(Boolean)}
+let AC;
+function bang(){try{const c=AC,t=c.currentTime,len=c.sampleRate*.6,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2500,t);f.frequency.exponentialRampToValueAtTime(200,t+.5);const g=c.createGain();g.gain.value=.7;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);const o=c.createOscillator(),og=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.3);og.gain.setValueAtTime(.6,t);og.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(og);og.connect(c.destination);o.start(t);o.stop(t+.4)}catch(e){}}
+function fanfare(){[523,659,784,1047,1319].forEach((f,i)=>{const c=AC,t=c.currentTime+i*.12,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5)})}
+function celebrate(){
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();fanfare()}catch(e){AC=null}
+ const cv=$('#fx'),x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;let P=[],R=[],nx=0;const end=Date.now()+7000;
+ const boom=(px,py)=>{if(AC)bang();const h=Math.random()*360,n=70;for(let i=0;i<n;i++){const a=Math.PI*2*i/n,s=2+Math.random()*4;P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h:h+Math.random()*50})}};
+ (function loop(){const now=Date.now();x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  if(now<end&&now>nx){R.push({x:W*(.15+Math.random()*.7),y:H,ty:H*(.15+Math.random()*.35),vy:-(11+Math.random()*3)});nx=now+350+Math.random()*350}
+  R=R.filter(r=>{r.y+=r.vy;r.vy*=.985;x.fillStyle='#fff';x.fillRect(r.x,r.y,3,3);if(r.y<=r.ty||r.vy>-2){boom(r.x,r.y);return false}return true});
+  P=P.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l-=.012;if(p.l<=0)return false;x.fillStyle='hsla('+p.h+',100%,60%,'+p.l+')';x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill();return true});
+  if(now<end||R.length||P.length)requestAnimationFrame(loop);else x.clearRect(0,0,W,H)})()}
+init();
+</script></body></html>
